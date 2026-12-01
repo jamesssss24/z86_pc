@@ -1,0 +1,16 @@
+[
+  {
+    "name": "boot0.rom",
+    "source": "Bochs BIOS r13073 (LGPL-2.1, via ao486_MiSTer) with 0xCC04 copyright year 2001->1996, 0xFFF5 date 06/02/96 (Y2K SPEEDSYS fix), 35-byte INT 1Ah AX=B101h PCI BIOS installation-check stub at 0xC800 (Windows NT 4.0 ATAPI.SYS compatibility), and checksum updated at 0xFFFF",
+    "license": "LGPL-2.1-or-later",
+    "size": 65536,
+    "sha256": "9c11b24dd5b07e79c6538db0d35b78e49a36a1d649b7f0165a3e917b1a466e73"
+  },
+  {
+    "name": "boot1.rom",
+    "source": "Tseng Laboratories ET4000 V8.00N VGA BIOS (via ao486_MiSTer, required for ET4000 SVGA modes; replace with LGPL Plex86/Bochs VGABIOS for standard VGA-only builds)",
+    "license": "Third-party legacy ROM (see firmware/README.md)",
+    "size": 32768,
+    "sha256": "fb0d673a4cc3a96c388b4404db262db70bdde0746ee1ef9284923a5661e08296"
+  }
+]

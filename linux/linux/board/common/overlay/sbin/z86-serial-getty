@@ -1,0 +1,6 @@
+#!/bin/sh
+# Dynamic serial getty wrapper for the universal KV260 + ZCU104 image.
+if grep -qE 'kv260|k26' /proc/device-tree/compatible 2>/dev/null; then
+	exec /sbin/getty -L ttyPS1 115200 vt100
+fi
+exec /sbin/getty -L ttyPS0 115200 vt100

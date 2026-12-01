@@ -1,0 +1,42 @@
+#!/bin/sh
+# Automatically grow the root partition and ext4 filesystem to fill the SD card
+# on first boot (online, idempotent; supports both ZCU104 mmcblk0p2 and KV260 mmcblk1p2).
+
+[ "$1" = "start" ] || exit 0
+
+root_dev=$(findmnt -n -o SOURCE / 2>/dev/null || true)
+case "$root_dev" in
+	/dev/mmcblk[0-9]p2)
+		disk=${root_dev%p2}
+		part=2
+		;;
+	*)
+		exit 0
+		;;
+esac
+
+disk_name=$(basename "$disk")
+part_name=$(basename "$root_dev")
+disk_sectors=$(cat "/sys/block/${disk_name}/size" 2>/dev/null || echo 0)
+part_start=$(cat "/sys/block/${disk_name}/${part_name}/start" 2>/dev/null || echo 0)
+part_size=$(cat "/sys/block/${disk_name}/${part_name}/size" 2>/dev/null || echo 0)
+
+[ "$disk_sectors" -gt 0 ] && [ "$part_start" -gt 0 ] && [ "$part_size" -gt 0 ] || exit 0
+
+end_sector=$((part_start + part_size))
+free_sectors=$((disk_sectors - end_sector))
+
+# Grow partition 2 when >16 MiB (32768 sectors) of unallocated space remains at end of card.
+if [ "$free_sectors" -gt 32768 ]; then
+	echo "z86: growing ${root_dev} to fill ${disk} (+$((free_sectors / 2048)) MiB)..."
+	echo ", +" | sfdisk --no-reread -N "$part" "$disk" >/dev/null 2>&1 || true
+	partx -u -n "$part" "$disk" 2>/dev/null || true
+	new_size=$(cat "/sys/block/${disk_name}/${part_name}/size" 2>/dev/null || echo 0)
+	if [ "$new_size" -le "$part_size" ] && command -v resizepart >/dev/null 2>&1; then
+		resizepart "$disk" "$part" "$((disk_sectors - part_start))" 2>/dev/null || true
+	fi
+fi
+
+# Online ext4 expansion (idempotent no-op once filesystem already fills the partition).
+resize2fs "$root_dev" >/dev/null 2>&1 || true
+exit 0

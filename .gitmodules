@@ -1,0 +1,3 @@
+[submodule "z86"]
+	path = z86
+	url = https://github.com/nand2mario/z86.git

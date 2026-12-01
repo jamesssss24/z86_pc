@@ -1,0 +1,5 @@
+config BR2_PACKAGE_Z86_UIO
+	bool "z86-uio"
+	depends on BR2_LINUX_KERNEL
+	help
+	  CMA-backed UIO driver for the z86 PC FPGA platform.

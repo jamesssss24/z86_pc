@@ -1,0 +1,19 @@
+#!/bin/sh
+# z86 Buildroot boot tail: mount configfs/debugfs for z86-run and print READY marker.
+
+[ "$1" = "start" ] || exit 0
+
+mountpoint -q /sys/kernel/config 2>/dev/null || mount -t configfs none /sys/kernel/config 2>/dev/null || true
+mountpoint -q /sys/kernel/debug  2>/dev/null || mount -t debugfs  none /sys/kernel/debug  2>/dev/null || true
+
+board=$(cat /etc/z86-board 2>/dev/null || echo zynqmp)
+ip=$(ip -4 -o addr show dev eth0 2>/dev/null | awk '{print $4; exit}')
+pl0=$(cat /sys/kernel/debug/clk/pl0_ref/clk_rate 2>/dev/null || echo unknown)
+app=none
+[ -f /lib/firmware/z86-pc/z86_pc.bit.bin ] && app=installed
+msg="Z86 ${board} READY ip=${ip:-none} kernel=$(uname -r) pl0=${pl0} app=${app}"
+echo "$msg"
+for tty in /dev/ttyPS0 /dev/ttyPS1 /dev/tty1; do
+	[ -c "$tty" ] && echo "$msg" > "$tty" 2>/dev/null || true
+done
+exit 0

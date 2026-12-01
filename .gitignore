@@ -1,0 +1,12 @@
+.build/
+linux/.build/
+bitstreams/
+__pycache__/
+*.pyc
+*.vcd
+*.fst
+*.img
+*.vhd
+*.vhdx
+*.iso
+.Xil/

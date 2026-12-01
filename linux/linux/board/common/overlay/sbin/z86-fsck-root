@@ -1,0 +1,41 @@
+#!/bin/sh
+# If the root ext4 filesystem is marked with errors (e.g. after an unclean power
+# cut), remount / read-only early in sysinit, auto-repair with e2fsck, and reboot
+# cleanly. On normal clean boots this is a fast no-op.
+
+[ -x /sbin/e2fsck ] && [ -x /sbin/tune2fs ] || exit 0
+
+root_dev=$(/bin/findmnt -n -o SOURCE / 2>/dev/null || true)
+case "$root_dev" in
+	/dev/mmcblk[0-9]p[0-9]*) ;;
+	*) exit 0 ;;
+esac
+[ -b "$root_dev" ] || exit 0
+
+state=$(/sbin/tune2fs -l "$root_dev" 2>/dev/null | grep '^Filesystem state:' || true)
+case "$state" in
+	*errors*|*"not clean"*) ;;
+	*) exit 0 ;;
+esac
+
+echo "z86: ${root_dev} reports '${state}'; remounting read-only for e2fsck..."
+/bin/sync
+if ! /bin/mount -o remount,ro /; then
+	echo "z86: could not remount / read-only; skipping automatic e2fsck"
+	exit 0
+fi
+
+/sbin/e2fsck -p "$root_dev"
+rc=$?
+if [ $((rc & 4)) -ne 0 ]; then
+	echo "z86: e2fsck -p left errors on ${root_dev} (rc=${rc}); repairing with e2fsck -y..."
+	/sbin/e2fsck -y "$root_dev"
+	rc=$?
+fi
+
+if [ $((rc & 2)) -ne 0 ]; then
+	echo "z86: root filesystem repaired (${root_dev}); rebooting..."
+	/bin/sync
+	/sbin/reboot -f
+fi
+exit 0

@@ -1,0 +1,157 @@
+# Shared z86 ZynqMP kernel fragment (universal KV260 + ZCU104).
+CONFIG_LOCALVERSION="-z86"
+
+# Core z86 board drivers built-in so DP console, USB HID, hub reset, and RTC
+# work immediately at boot without module-loading delays.
+CONFIG_USB_HID=y
+CONFIG_HID_LOGITECH=y
+CONFIG_HID_LOGITECH_DJ=y
+CONFIG_HID_LOGITECH_HIDPP=y
+CONFIG_I2C_CADENCE=y
+CONFIG_GPIO_AGGREGATOR=y
+CONFIG_DRM_DISPLAY_CONNECTOR=y
+CONFIG_RTC_DRV_ZYNQMP=y
+CONFIG_EXFAT_FS=y
+# Bring up DisplayPort framebuffer console immediately (avoid silent black screen).
+# CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER is not set
+
+# z86_uio is built as an out-of-tree kernel module.
+CONFIG_MODULES=y
+# Avoid host pahole dependency for BTF.
+# CONFIG_DEBUG_INFO_BTF is not set
+
+# Trim non-ZynqMP desktop/server subsystems (PCIe GPUs, Wi-Fi, BT, media,
+# netfilter, cluster filesystems, KVM/ACPI) to shrink Image & rootfs ~4x and
+# speed up kernel builds ~5x while preserving all ZynqMP/USB/DP/Ethernet drivers.
+# CONFIG_ACPI is not set
+# CONFIG_PCI is not set
+# CONFIG_VIRTUALIZATION is not set
+# CONFIG_KVM is not set
+# CONFIG_WLAN is not set
+# CONFIG_WIRELESS is not set
+# CONFIG_BT is not set
+# CONFIG_CAN is not set
+# CONFIG_NFC is not set
+# CONFIG_ISDN is not set
+# CONFIG_INFINIBAND is not set
+# CONFIG_MEDIA_SUPPORT is not set
+# Keep Xilinx DRM core + bridge + VTC + AVPG built-in for z86 live DP scanout;
+# disable unused Xilinx HDMI/DPTX/SDI/DSI/Mixer/PL-disp subdrivers (which also
+# avoids pulling in MEDIA_SUPPORT/V4L2).
+CONFIG_DRM_XLNX=y
+CONFIG_DRM_XLNX_BRIDGE=y
+CONFIG_DRM_XLNX_BRIDGE_VTC=y
+CONFIG_DRM_XLNX_AVPG=y
+# CONFIG_DRM_XLNX_DPTX is not set
+# CONFIG_DRM_XLNX_HDMITX is not set
+# CONFIG_DRM_XLNX_SDI is not set
+# CONFIG_DRM_XLNX_DSI is not set
+# CONFIG_DRM_XLNX_MIXER is not set
+# CONFIG_DRM_XLNX_PL_DISP is not set
+# CONFIG_DRM_XLNX_BRIDGE_CSC is not set
+# CONFIG_DRM_XLNX_BRIDGE_SCALER is not set
+# CONFIG_DRM_XLNX_HDCP is not set
+# CONFIG_DRM_AMD_MMI_DC is not set
+# CONFIG_DRM_IMAGINATION is not set
+# CONFIG_NETFILTER is not set
+# CONFIG_NET_DSA is not set
+# CONFIG_HAMRADIO is not set
+# CONFIG_ATM is not set
+# CONFIG_L2TP is not set
+# CONFIG_IP_SCTP is not set
+# CONFIG_RDS is not set
+# CONFIG_TIPC is not set
+# CONFIG_CEPH_LIB is not set
+# CONFIG_NET_9P is not set
+# CONFIG_CAIF is not set
+# CONFIG_IEEE802154 is not set
+# CONFIG_6LOWPAN is not set
+# CONFIG_VSOCKETS is not set
+# CONFIG_QRTR is not set
+# CONFIG_HSR is not set
+# CONFIG_MPLS is not set
+# CONFIG_AF_RXRPC is not set
+# CONFIG_ATALK is not set
+# CONFIG_X25 is not set
+# CONFIG_LAPB is not set
+# CONFIG_PHONET is not set
+# CONFIG_BRIDGE is not set
+# CONFIG_VLAN_8021Q is not set
+# CONFIG_OPENVSWITCH is not set
+# CONFIG_BATMAN_ADV is not set
+# Keep xilinx_fclk ("xlnx,fclk") for dynamic PL0 clock overlays (--clock / --rate),
+# while disabling unused staging drivers.
+CONFIG_STAGING=y
+CONFIG_XILINX_FCLK=y
+# CONFIG_STAGING_MEDIA is not set
+# CONFIG_XILINX_TSN is not set
+# CONFIG_XILINX_HDCP_COMMON is not set
+# CONFIG_XLNX_SYNC is not set
+# CONFIG_COMEDI is not set
+# CONFIG_IIO is not set
+# CONFIG_MD is not set
+# CONFIG_BLK_DEV_DM is not set
+# CONFIG_SCSI_LOWLEVEL is not set
+# CONFIG_ATA is not set
+# CONFIG_SND_DRIVERS is not set
+# CONFIG_SND_PCI is not set
+# CONFIG_SND_SPI is not set
+# CONFIG_SND_FIREWIRE is not set
+# CONFIG_XFS_FS is not set
+# CONFIG_GFS2_FS is not set
+# CONFIG_OCFS2_FS is not set
+# CONFIG_BTRFS_FS is not set
+# CONFIG_CEPH_FS is not set
+# CONFIG_CIFS is not set
+# CONFIG_NFS_FS is not set
+# CONFIG_NFSD is not set
+# CONFIG_NETWORK_FILESYSTEMS is not set
+# CONFIG_NTFS3_FS is not set
+# CONFIG_JFS_FS is not set
+# CONFIG_F2FS_FS is not set
+# CONFIG_NILFS2_FS is not set
+# CONFIG_DRM_NOUVEAU is not set
+# CONFIG_DRM_AMDGPU is not set
+# CONFIG_DRM_RADEON is not set
+# CONFIG_DRM_XE is not set
+# CONFIG_DRM_PANFROST is not set
+# CONFIG_DRM_LIMA is not set
+# CONFIG_DRM_ETNAVIV is not set
+# CONFIG_DRM_MSM is not set
+# CONFIG_DRM_ROCKCHIP is not set
+# CONFIG_DRM_MESON is not set
+# CONFIG_DRM_SUN4I is not set
+# CONFIG_DRM_TEGRA is not set
+# CONFIG_DRM_EXYNOS is not set
+# CONFIG_DRM_VC4 is not set
+# CONFIG_DRM_V3D is not set
+# CONFIG_DRM_VIRTIO_GPU is not set
+# CONFIG_DRM_VKMS is not set
+# CONFIG_NET_VENDOR_INTEL is not set
+# CONFIG_NET_VENDOR_BROADCOM is not set
+# CONFIG_NET_VENDOR_REALTEK is not set
+# CONFIG_NET_VENDOR_MARVELL is not set
+# CONFIG_NET_VENDOR_MELLANOX is not set
+# CONFIG_NET_VENDOR_ATHEROS is not set
+# CONFIG_NET_VENDOR_MICROCHIP is not set
+# CONFIG_NET_VENDOR_TI is not set
+# CONFIG_NET_VENDOR_ST is not set
+# CONFIG_NET_VENDOR_STMICRO is not set
+# CONFIG_NET_VENDOR_QUALCOMM is not set
+# CONFIG_NET_VENDOR_MEDIATEK is not set
+# CONFIG_NET_VENDOR_FREESCALE is not set
+# CONFIG_NET_VENDOR_HISILICON is not set
+# CONFIG_NET_VENDOR_NVIDIA is not set
+# CONFIG_NET_VENDOR_AMD is not set
+# CONFIG_NET_VENDOR_3COM is not set
+# CONFIG_NET_VENDOR_SIS is not set
+# CONFIG_NET_VENDOR_VIA is not set
+# CONFIG_NET_VENDOR_SMSC is not set
+# CONFIG_NET_VENDOR_MICREL is not set
+# CONFIG_NET_VENDOR_NATSEMI is not set
+# CONFIG_NET_VENDOR_RENESAS is not set
+# CONFIG_NET_VENDOR_SYNOPSYS is not set
+# CONFIG_USB_NET_DRIVERS is not set
+# CONFIG_USB_SERIAL is not set
+# CONFIG_CRYPTO_DEV_QAT is not set
+# CONFIG_CRYPTO_USER_API is not set

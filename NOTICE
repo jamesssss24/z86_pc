@@ -1,0 +1,18 @@
+# Upstream Attribution & Third-Party Notices
+
+`z86_pc` builds on and adapts several open-source hardware and software components:
+
+- **PC chipset peripherals (`rtl/pc/soc/`, `rtl/pc/common/`, `rtl/pc/memory/`):**
+  Derived from the [ao486_MiSTer](https://github.com/MiSTer-devel/ao486_MiSTer) PC core
+  (originally by Aleksander Osman, **BSD-2-Clause**, extended by the MiSTer FPGA community) and
+  [z486_MiSTer](https://github.com/nand2mario/z486_MiSTer) (by nand2mario).
+- **OPL3 FM synthesizer (`rtl/pc/soc/sound/opl3/`):**
+  Derived from [opl3_fpga](https://github.com/gtaylormb/opl3_fpga) by Greg Taylor (**LGPL-3.0-or-later**).
+- **ZynqMP FPGA platform, DisplayPort scanout/audio, UIO driver, and Linux host tools (`boards/`, `linux/`):**
+  Derived from [z486_XL](https://github.com/nand2mario/z486_XL) (by nand2mario).
+- **Lockstep `--cosim` harness (`sim/cosim/`):**
+  Uses the [86Box](https://github.com/86Box/86Box) x86 CPU core (**GPL-2.0-or-later**, fetched on demand by `make cosim` from `nand2mario/86Box` branch `z486-cosim`) with C harness glue derived from [z486_MiSTer](https://github.com/nand2mario/z486_MiSTer).
+- **BIOS and VGA BIOS (`firmware/boot0.rom`, `firmware/boot1.rom`):**
+  - `boot0.rom`: Open-source Bochs BIOS r13073 (**LGPL-2.1-or-later**), adapted via `ao486_MiSTer` with `0xCC04` copyright year `2001->1996`, `F000:FFF5` date `06/02/96`, 35-byte `INT 1Ah AX=B101h` PCI BIOS installation-check stub at `0xC800`, and checksum re-balanced (`0x00`).
+  - `boot1.rom`: Third-party legacy Tseng Laboratories ET4000 V8.00N VGA BIOS (`05/15/95`, for ET4000 SVGA modes; optional — standard VGA works with LGPL Plex86/Bochs VGABIOS).
+  - See `firmware/README.md` and `firmware/manifest.json` for checksums and details.

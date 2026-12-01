@@ -1,0 +1,6 @@
+config BR2_PACKAGE_Z86_USERSPACE
+	bool "z86-userspace"
+	help
+	  Unified z86 PC runner (z86-run, with FPGA/PL0 clock control,
+	  IDE VHD service, and USB PS/2 input) and DisplayPort scanout
+	  helper (z86-drm).

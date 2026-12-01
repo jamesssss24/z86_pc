@@ -1,0 +1,2 @@
+source "$BR2_EXTERNAL_Z86_PATH/package/z86-uio/Config.in"
+source "$BR2_EXTERNAL_Z86_PATH/package/z86-userspace/Config.in"

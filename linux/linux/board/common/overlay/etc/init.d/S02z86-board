@@ -1,0 +1,24 @@
+#!/bin/sh
+# Early boot board detection for the universal KV260 + ZCU104 image:
+# sets hostname, /etc/z86-board, /etc/issue, and selects the board's FPGA bitstream.
+
+[ "$1" = "start" ] || exit 0
+
+board=zcu104
+if grep -qE 'kv260|k26' /proc/device-tree/compatible 2>/dev/null; then
+	board=kv260
+fi
+
+echo "$board" > /etc/z86-board
+echo "z86-${board}" > /etc/hostname
+hostname "z86-${board}" 2>/dev/null || true
+printf 'z86-%s: IA-32 PC host\n' "$board" > /etc/issue
+
+fw_dir="/lib/firmware/z86-pc"
+board_fw="${fw_dir}/${board}"
+if [ -f "${board_fw}/z86_pc.bit.bin" ] && [ -f "${board_fw}/z86_pc.dtbo" ]; then
+	ln -sf "${board}/z86_pc.bit.bin" "${fw_dir}/z86_pc.bit.bin"
+	ln -sf "${board}/z86_pc.dtbo"    "${fw_dir}/z86_pc.dtbo"
+fi
+
+exit 0

@@ -1,0 +1,4 @@
+# Interactive utilities for headless scripts and diagnostics.
+CONFIG_PGREP=y
+CONFIG_PKILL=y
+CONFIG_TIMEOUT=y

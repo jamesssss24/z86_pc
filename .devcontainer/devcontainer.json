@@ -1,0 +1,19 @@
+{
+  "name": "z86_pc (noVNC desktop)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": [
+    "--shm-size=1g"
+  ],
+  "forwardPorts": [6080],
+  "postCreateCommand": "git submodule update --init --recursive",
+  "postStartCommand": "bash .devcontainer/start-desktop.sh",
+  "portsAttributes": {
+    "6080": {
+      "label": "Linux desktop (noVNC)",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}

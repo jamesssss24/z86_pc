@@ -1,8 +1,8 @@
 # z86_pc - Full PC Platform & FPGA SoC for `z86`
 
-A complete Pentium Pro–class PC-compatible SoC, FPGA platform, and Verilator simulator (headless, interactive SDL2, and lockstep `--cosim`) built around the [`z86`](https://github.com/nand2mario/z86) superscalar out-of-order IA-32 CPU. Targets Xilinx UltraScale+ boards — including the **ZCU104** (`XCZU7EV`) and the $250 **Kria KV260** (`XCK26`) — from a single universal SD card image.
+A complete Pentium Pro–class PC-compatible SoC and FPGA platform built around the [`z86`](https://github.com/nand2mario/z86) superscalar out-of-order IA-32 CPU. Targets Xilinx UltraScale+ boards — including the **ZCU104** (`XCZU7EV`) and the $250 **Kria KV260** (`XCK26`).
 
-Supports **MS-DOS 6.22 / FreeDOS**, **Windows 3.11 + `EMM386`**, **Windows 95 OSR2**, **Windows 98 SE**, **Windows NT 4.0 Workstation**, and **32-bit `i686` Linux 6.18** over 1080p DisplayPort direct scanout with Sound Blaster 16 / OPL3 audio, IDE HDD, PS/2 keyboard & mouse, dynamic runtime PL0 clock switching (`75`–`150 MHz`), and an integrated `BUFGCE` hardware debugger (`z86-dbg`).
+Supports **MS-DOS 6.22 / FreeDOS**, **Windows 3.11 + `EMM386`**, **Windows 95 OSR2**, **Windows 98 SE**, **Windows NT 4.0 Workstation**, and **32-bit Linux** with Sound Blaster 16 / OPL3 audio, IDE HDD, PS/2 keyboard & mouse and an integrated hardware debugger.
 
 ---
 
@@ -41,11 +41,6 @@ make -C linux check
 ```
 
 `Z86_DIR` defaults to the `./z86` submodule (override with `Z86_DIR=/path/to/z86` if developing against a separate CPU checkout).
-
-### Interactive SDL2 Defaults
-- Fast SDRAM model, `15,360 KiB` extended RAM (`16 MiB` total; override with `--extended-kb`), and unbounded runtime.
-- Guest disk writes remain in memory so the source disk image is never modified.
-- `run.py` automatically injects `SWITCHES=/F` into a disposable copy of FAT16 DOS images to skip the 2-second MS-DOS startup delay (`--as-is` boots unmodified).
 
 ---
 
